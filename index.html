@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Login Form</title>
+        <meta charset="UTF-8">
+    </head>
+    <body>
+        <header>
+            <h1>Welcome Back!</h1>
+        </header>
+
+        <main>
+            <form>
+                <fieldset>
+                    <legend>Username</legend>
+                    <label for="username">Username:</label>
+                    <input type="text" id ="username" name="username" placeholder="Enter Username" required>
+                    <button type="submit">Submit</button>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Password</legend>
+                <label for="password">Password:</label>
+                <input type="password" id ="password" name="password" placeholder="Enter Password" required>
+                <button type="submit">Submit</button>
+                </fieldset>
+                <label for="remember me">Remember me</label>
+                <input type="checkbox" id ="remember me" name="remember me">
+
+                <button type="submit">Log in</button>
+                <button type="reset">Clear</button>
+
+
+
+            </form>
+        </main>
+
+        <footer>
+            <p>Don't have an account? Sign up today!</p>
+        </footer>
+
+        <script>
+            document.getElementById('loginForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+
+                const formData = new FormData(this);
+
+                console.log('Login form submitted:');
+                for (let [key, value] of formData.entries()) {
+                    console.log(key + ': ' + value);
+                }
+            });
+        </script>
+    </body>
+</html>
